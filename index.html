@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Generador IA de Capacitaciones</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 40px;
+  background: #f5f7ff;
+  color: #222;
+}
+input, button {
+  padding: 10px;
+  margin: 10px 0;
+  width: 100%;
+  max-width: 500px;
+}
+button {
+  background: #0047FF;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+pre {
+  white-space: pre-wrap;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+<body>
+  <h1>Generador de Capacitaciones con IA</h1>
+  <p>Escribe el tema de la capacitación y obtén su objetivo y contenidos.</p>
+  <input id="tema" type="text" placeholder="Ejemplo: Comunicación asertiva" />
+  <button onclick="generar()">Generar capacitación</button>
+  <pre id="resultado"></pre>
+
+<script>
+async function generar() {
+  const tema = document.getElementById("tema").value;
+  const respuesta = await fetch("https://TU_ENDPOINT_AQUI.vercel.app/api/generar", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ tema })
+  });
+  const data = await respuesta.json();
+  document.getElementById("resultado").textContent = data.texto || "No se pudo generar contenido.";
+}
+</script>
+</body>
+</html>
